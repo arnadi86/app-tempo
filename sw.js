@@ -1,0 +1,174 @@
+
+const CACHE_NAME = "tempo-v1.0.2";
+const CACHE_PREFIX = "tempo-";
+
+const FILES_TO_CACHE = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./manifest.json",
+  
+  // JavaScript Modules
+  "./js/app.js",
+  "./js/database.js",
+  "./js/agenda.js",
+  "./js/countdown.js",
+  "./js/pengulangan.js",
+  "./js/pengingat.js",
+  "./js/render.js",
+  "./js/modal.js",
+  "./js/backup.js",
+  "./js/utility.js",
+  "./js/form-agenda.js",
+  "./js/simpan-agenda.js",
+  "./js/edit-agenda.js",
+  "./js/update-agenda.js",
+  "./js/hapus-agenda.js",
+  "./js/riwayat-agenda.js",
+  "./js/selesaikan-agenda.js",
+  "./js/render-riwayat.js",
+  
+  // Ikon aplikasi
+  "./icons/icon-48.png",
+  "./icons/icon-96.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  
+  // Preview sosial media
+  "./og-tempo.png"
+];
+
+// ===================================
+// INSTALL
+// ===================================
+
+self.addEventListener("install", event => {
+
+  event.waitUntil(
+    (async () => {
+
+      const cache = await caches.open(CACHE_NAME);
+
+      await cache.addAll(FILES_TO_CACHE);
+
+    })()
+  );
+
+});
+
+// ===================================
+// ACTIVATE
+// ===================================
+
+self.addEventListener("activate", event => {
+
+  event.waitUntil(
+    (async () => {
+
+      const keys = await caches.keys();
+
+      await Promise.all(
+
+        keys
+          .filter(key =>
+            key.startsWith(CACHE_PREFIX) &&
+            key !== CACHE_NAME
+          )
+          .map(key => caches.delete(key))
+
+      );
+
+      await self.clients.claim();
+
+    })()
+  );
+
+});
+
+// ===================================
+// FETCH
+// ===================================
+
+self.addEventListener("fetch", event => {
+
+  const request = event.request;
+  const url = new URL(request.url);
+
+  // Hanya menangani file dalam folder aplikasi
+  if (!url.href.startsWith(self.registration.scope)) return;
+
+  // Jangan menangani selain GET
+  if (request.method !== "GET") return;
+
+  // ===================================
+  // NETWORK FIRST
+  // ===================================
+
+  event.respondWith(
+    (async () => {
+
+      try {
+
+        const response = await fetch(
+          new Request(request, {
+            cache: "no-store"
+          })
+        );
+
+        if (response.ok) {
+
+          const cache = await caches.open(CACHE_NAME);
+
+          await cache.put(request, response.clone());
+
+          return response;
+
+        }
+
+        const cached = await caches.match(request);
+
+        return cached || response;
+
+      } catch (error) {
+
+        const cached = await caches.match(request);
+
+        if (cached) return cached;
+
+        if (request.mode === "navigate") {
+
+          return caches.match("./index.html");
+
+        }
+
+        return new Response("Anda sedang offline.", {
+          status: 503,
+          statusText: "Offline"
+        });
+
+      }
+
+    })()
+  );
+
+});
+
+// ===================================
+// AKTIFKAN UPDATE ATAS PERMINTAAN
+// ===================================
+
+self.addEventListener("message", event => {
+
+  if (event.data === "CEK_VERSI") {
+
+    event.ports[0]?.postMessage(CACHE_NAME);
+
+  }
+
+  if (event.data === "AKTIFKAN_UPDATE") {
+
+    self.skipWaiting();
+
+  }
+
+});
