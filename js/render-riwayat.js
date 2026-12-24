@@ -71,7 +71,9 @@ export async function renderRiwayat() {
 
     container.innerHTML = `
       <div class="agenda-kosong">
-        <div class="agenda-icon">🕒</div>
+        <div class="agenda-icon">
+          <i class="fa-solid fa-clock"></i>
+        </div>
         <h3>Belum ada riwayat</h3>
         <p>Agenda yang diselesaikan akan muncul di sini.</p>
       </div>
