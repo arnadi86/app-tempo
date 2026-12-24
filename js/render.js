@@ -284,7 +284,7 @@ export function renderAgenda(daftarAgenda) {
   const tampilanKosong = `
     <div class="agenda-kosong">
       <div class="agenda-icon">
-        <i class="fa-solid fa-calender"></i>
+        <i class="fa-regular fa-calendar"></i>
       </div>
       <h3>Belum ada agenda</h3>
       <p>Agenda pentingmu akan ditampilkan di sini.</p>
