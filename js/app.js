@@ -1028,19 +1028,6 @@ if ("serviceWorker" in navigator) {
 // PESAN DARI SERVICE WORKER
 // ===================================
 
-/*
-navigator.serviceWorker.addEventListener("message", event => {
-  
-  if (event.data?.aksi === "BUKA_HALAMAN_AGENDA") {
-    
-    bukaHalamanAgenda();
-    
-  }
-  
-});
-*/
-
-
 navigator.serviceWorker.addEventListener("message", event => {
 
   if (event.data?.aksi === "PENGINGAT_DIKLIK") {
@@ -1058,5 +1045,89 @@ navigator.serviceWorker.addEventListener("message", event => {
     bukaHalamanAgenda();
 
   }
+
+});
+
+
+// ===================================
+// DAFTARKAN PENGINGAT BERKALA
+// ===================================
+
+async function daftarkanPengingatBerkala() {
+
+  try {
+
+    if (!("serviceWorker" in navigator)) return;
+
+    const registrasi = await navigator.serviceWorker.ready;
+
+    // Periksa dukungan Periodic Background Sync
+    if (!("periodicSync" in registrasi)) {
+
+      console.warn(
+        "Periodic Background Sync tidak didukung browser."
+      );
+      
+      alertCustom("Periodic Background Sync tidak didukung browser.");
+
+      return;
+
+    }
+
+    // Periksa izin browser
+    const izin = await navigator.permissions.query({
+      name: "periodic-background-sync"
+    });
+
+    if (izin.state !== "granted") {
+
+      console.log(
+        "Izin Periodic Background Sync belum diberikan."
+      );
+
+      return;
+
+    }
+
+    // Periksa apakah jadwal sudah terdaftar
+    const daftarTag = await registrasi.periodicSync.getTags();
+
+    if (!daftarTag.includes("tempo-pengingat")) {
+
+      await registrasi.periodicSync.register(
+        "tempo-pengingat",
+        {
+          minInterval: 24 * 60 * 60 * 1000
+        }
+      );
+
+      console.log(
+        "Pengingat berkala APP TEMPO berhasil didaftarkan."
+      );
+
+    } else {
+
+      console.log(
+        "Pengingat berkala APP TEMPO sudah terdaftar."
+      );
+
+    }
+
+  } catch (error) {
+
+    console.warn(
+      "Pendaftaran pengingat berkala gagal:",
+      error
+    );
+
+  }
+
+}
+
+
+// Jalankan setelah aplikasi dimuat
+window.addEventListener("load", function() {
+
+  daftarkanPengingatBerkala();
 
 });

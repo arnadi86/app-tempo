@@ -5,7 +5,7 @@
  // ===================================
 
 const NAMA_DATABASE = "DatabaseTempo";
-const VERSI_DATABASE = 2;
+const VERSI_DATABASE = 3;
 
 export let dbTempo;
 
@@ -67,6 +67,23 @@ export function bukaDatabaseTempo() {
           unique: false
         });
 
+      }
+      
+      // Object Store Pengingat
+      if (!db.objectStoreNames.contains("pengingat")) {
+        
+        const storePengingat = db.createObjectStore("pengingat", {
+          keyPath: "kunci"
+        });
+        
+        storePengingat.createIndex("agendaId", "agendaId", {
+          unique: false
+        });
+        
+        storePengingat.createIndex("tanggalAgenda", "tanggalAgenda", {
+          unique: false
+        });
+        
       }
 
     };
