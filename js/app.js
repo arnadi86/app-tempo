@@ -1060,6 +1060,14 @@ async function daftarkanPengingatBerkala() {
     if (!("serviceWorker" in navigator)) return;
 
     const registrasi = await navigator.serviceWorker.ready;
+    
+    alertCustom({
+      judul: "Pemeriksaan PWA",
+      pesan: "Periodic Background Sync didukung browser: " +
+        ("periodicSync" in registrasi),
+      tipe: "info",
+      tombolLanjut: "Tutup"
+    });
 
     // Periksa dukungan Periodic Background Sync
     if (!("periodicSync" in registrasi)) {
@@ -1068,7 +1076,12 @@ async function daftarkanPengingatBerkala() {
         "Periodic Background Sync tidak didukung browser."
       );
       
-      alertCustom("Periodic Background Sync tidak didukung browser.");
+      alertCustom({
+        judul: "Periksa Dukungan",
+        pesan: "Periodic Background Sync tidak didukung browser.",
+        tipe: "info",
+        tombolLanjut: "Tutup"
+      });
 
       return;
 
@@ -1077,6 +1090,13 @@ async function daftarkanPengingatBerkala() {
     // Periksa izin browser
     const izin = await navigator.permissions.query({
       name: "periodic-background-sync"
+    });
+    
+    alertCustom({
+      judul: "Status Pengingat Berkala",
+      pesan: "Status izin: " + izin.state,
+      tipe: "info",
+      tombolLanjut: "Tutup"
     });
 
     if (izin.state !== "granted") {
