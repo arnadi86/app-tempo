@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-v1.0.8";
+const CACHE_NAME = "tempo-v1.0.9";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
@@ -183,6 +183,7 @@ self.addEventListener("message", event => {
 // KLIK NOTIFIKASI
 // ===================================
 
+/*
 self.addEventListener("notificationclick", event => {
   
   event.notification.close();
@@ -213,4 +214,56 @@ self.addEventListener("notificationclick", event => {
     })
   );
   
+});
+*/
+
+
+self.addEventListener("notificationclick", event => {
+
+  const data = event.notification.data || {};
+
+  event.notification.close();
+
+  event.waitUntil(
+    self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then(async clientList => {
+
+      for (const client of clientList) {
+
+        if ("focus" in client) {
+
+          await client.focus();
+
+          client.postMessage({
+            aksi: "PENGINGAT_DIKLIK",
+            kunciPengingat: data.kunciPengingat || null
+          });
+
+          client.postMessage({
+            aksi: "BUKA_HALAMAN_AGENDA"
+          });
+
+          return;
+        }
+
+      }
+
+      const url = new URL("./", self.registration.scope);
+
+      url.searchParams.set("buka", "agenda");
+
+      if (data.kunciPengingat) {
+        url.searchParams.set(
+          "pengingatDiklik",
+          data.kunciPengingat
+        );
+      }
+
+      return self.clients.openWindow(url.href);
+
+    })
+  );
+
 });
