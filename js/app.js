@@ -1060,14 +1060,6 @@ async function daftarkanPengingatBerkala() {
     if (!("serviceWorker" in navigator)) return;
 
     const registrasi = await navigator.serviceWorker.ready;
-    
-    alertCustom({
-      judul: "Pemeriksaan PWA",
-      pesan: "Periodic Background Sync didukung browser: " +
-        ("periodicSync" in registrasi),
-      tipe: "info",
-      tombolLanjut: "Tutup"
-    });
 
     // Periksa dukungan Periodic Background Sync
     if (!("periodicSync" in registrasi)) {
@@ -1075,13 +1067,6 @@ async function daftarkanPengingatBerkala() {
       console.warn(
         "Periodic Background Sync tidak didukung browser."
       );
-      
-      alertCustom({
-        judul: "Periksa Dukungan",
-        pesan: "Periodic Background Sync tidak didukung browser.",
-        tipe: "info",
-        tombolLanjut: "Tutup"
-      });
 
       return;
 
@@ -1090,13 +1075,6 @@ async function daftarkanPengingatBerkala() {
     // Periksa izin browser
     const izin = await navigator.permissions.query({
       name: "periodic-background-sync"
-    });
-    
-    alertCustom({
-      judul: "Status Pengingat Berkala",
-      pesan: "Status izin: " + izin.state,
-      tipe: "info",
-      tombolLanjut: "Tutup"
     });
 
     if (izin.state !== "granted") {
@@ -1111,6 +1089,15 @@ async function daftarkanPengingatBerkala() {
 
     // Periksa apakah jadwal sudah terdaftar
     const daftarTag = await registrasi.periodicSync.getTags();
+    
+    alertCustom({
+  judul: "Pemeriksaan Pengingat",
+  pesan: daftarTag.includes("tempo-pengingat") ?
+    "Pengingat berkala masih terdaftar." :
+    "Pengingat berkala belum terdaftar.",
+  tipe: "info",
+  tombolLanjut: "Tutup"
+});
 
     if (!daftarTag.includes("tempo-pengingat")) {
 
@@ -1120,26 +1107,12 @@ async function daftarkanPengingatBerkala() {
           minInterval: 24 * 60 * 60 * 1000
         }
       );
-      
-      alertCustom({
-        judul: "Pengingat Berkala",
-        pesan: "Pendaftaran Periodic Background Sync berhasil!",
-        tipe: "sukses",
-        tombolLanjut: "Tutup"
-      });
 
       console.log(
         "Pengingat berkala APP TEMPO berhasil didaftarkan."
       );
 
     } else {
-      
-      alertCustom({
-        judul: "Pengingat Berkala",
-        pesan: "Pengingat berkala APP TEMPO sudah terdaftar.",
-        tipe: "info",
-        tombolLanjut: "Tutup"
-      });
 
       console.log(
         "Pengingat berkala APP TEMPO sudah terdaftar."
