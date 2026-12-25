@@ -742,6 +742,48 @@ document.addEventListener("DOMContentLoaded", async function() {
 
     // Inisialisasi komponen
     inisialisasiNavigasi();
+    
+    // ===================================
+    // BUKA AGENDA DARI NOTIFIKASI
+    // ===================================
+
+    const parameterURL = new URLSearchParams(
+      window.location.search
+    );
+
+    // Simpan status notifikasi yang diketuk
+    const pengingatDiklik = parameterURL.get(
+      "pengingatDiklik"
+    );
+
+    if (pengingatDiklik) {
+
+      localStorage.setItem(
+        pengingatDiklik,
+        "1"
+      );
+
+    }
+
+    // Buka halaman Agenda
+    if (parameterURL.get("buka") === "agenda") {
+
+      document.getElementById("navAgenda")?.click();
+
+    }
+
+    // Bersihkan parameter URL
+    if (pengingatDiklik || parameterURL.has("buka")) {
+
+      window.history.replaceState(
+        {},
+        "",
+        window.location.pathname
+      );
+
+    }
+
+    
     inisialisasiMenu();
     inisialisasiTombolTambah();
     inisialisasiModal();
@@ -986,6 +1028,7 @@ if ("serviceWorker" in navigator) {
 // PESAN DARI SERVICE WORKER
 // ===================================
 
+/*
 navigator.serviceWorker.addEventListener("message", event => {
   
   if (event.data?.aksi === "BUKA_HALAMAN_AGENDA") {
@@ -994,4 +1037,26 @@ navigator.serviceWorker.addEventListener("message", event => {
     
   }
   
+});
+*/
+
+
+navigator.serviceWorker.addEventListener("message", event => {
+
+  if (event.data?.aksi === "PENGINGAT_DIKLIK") {
+
+    const kunci = event.data.kunciPengingat;
+
+    if (kunci) {
+      localStorage.setItem(kunci, "1");
+    }
+
+  }
+
+  if (event.data?.aksi === "BUKA_HALAMAN_AGENDA") {
+
+    bukaHalamanAgenda();
+
+  }
+
 });
