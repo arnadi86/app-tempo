@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-v1.0.6";
+const CACHE_NAME = "tempo-v1.0.8";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
@@ -36,6 +36,7 @@ const FILES_TO_CACHE = [
   "./icons/icon-96.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/badge-96.png",
   
   // Preview sosial media
   "./og-tempo.png",
@@ -176,4 +177,40 @@ self.addEventListener("message", event => {
 
   }
 
+});
+
+// ===================================
+// KLIK NOTIFIKASI
+// ===================================
+
+self.addEventListener("notificationclick", event => {
+  
+  event.notification.close();
+  
+  event.waitUntil(
+    self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then(async clientList => {
+      
+      for (const client of clientList) {
+        
+        if ("focus" in client) {
+          
+          await client.focus();
+          
+          client.postMessage({
+            aksi: "BUKA_HALAMAN_AGENDA"
+          });
+          
+          return;
+        }
+        
+      }
+      
+      return self.clients.openWindow("./");
+      
+    })
+  );
+  
 });
