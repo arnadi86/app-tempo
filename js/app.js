@@ -1120,6 +1120,13 @@ async function daftarkanPengingatBerkala() {
           minInterval: 24 * 60 * 60 * 1000
         }
       );
+      
+      alertCustom({
+        judul: "Pengingat Berkala",
+        pesan: "Pendaftaran Periodic Background Sync berhasil!",
+        tipe: "success",
+        tombolLanjut: "Tutup"
+      });
 
       console.log(
         "Pengingat berkala APP TEMPO berhasil didaftarkan."
