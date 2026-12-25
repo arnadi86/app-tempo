@@ -1132,7 +1132,14 @@ async function daftarkanPengingatBerkala() {
         "Pengingat berkala APP TEMPO berhasil didaftarkan."
       );
 
-    } else { alert()
+    } else {
+      
+      alertCustom({
+        judul: "Pengingat Berkala",
+        pesan: "Pengingat berkala APP TEMPO sudah terdaftar.",
+        tipe: "info",
+        tombolLanjut: "Tutup"
+      });
 
       console.log(
         "Pengingat berkala APP TEMPO sudah terdaftar."
