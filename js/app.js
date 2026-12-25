@@ -15,26 +15,26 @@ import { updateAgenda } from "./update-agenda.js";
 
 import { hapusDataAgenda } from "./hapus-agenda.js";
 
-import { selesaikanAgenda } from "./selesaikan-agenda.js";
-
 import { renderRiwayat } from "./render-riwayat.js";
 
-import {
-  inisialisasiPilihanAgenda
-} from "./form-agenda.js";
+import { renderTentang } from "./tentang.js";
+
+import { inisialisasiBagikan } from "./bagikan.js";
+
+import { periksaPengingat } from "./pengingat.js";
+
+import { inisialisasiDukungan } from "./dukungan.js";
+
+import { selesaikanAgenda } from "./selesaikan-agenda.js";
+
+import { inisialisasiPilihanAgenda } from "./form-agenda.js";
+
+import { perbaruiTanggalPengulangan } from "./pengulangan.js";
 
 import {
   ambilSemuaAgenda,
   ubahAgenda
 } from "./agenda.js";
-
-import {
-  perbaruiTanggalPengulangan
-} from "./pengulangan.js";
-
-import {
-  periksaPengingat
-} from "./pengingat.js";
 
 import {
   renderAgenda,
@@ -47,6 +47,11 @@ import {
   tutupModal,
   inisialisasiModal
 } from "./modal.js";
+
+import {
+  renderPengaturan,
+  inisialisasiPengaturan
+} from "./pengaturan.js";
 
 
 // ===================================
@@ -198,7 +203,6 @@ async function periksaPergantianTanggal() {
 // ===================================
 // NAVIGASI BAWAH
 // ===================================
-
 function inisialisasiNavigasi() {
 
   const tombolNavigasi = document.querySelectorAll(".nav-item");
@@ -208,8 +212,10 @@ function inisialisasiNavigasi() {
 
   const agendaBeranda = document.querySelector(".bagian-agenda-beranda");
   const halamanAgenda = document.getElementById("halamanAgenda");
-
   const halamanRiwayat = document.getElementById("halamanRiwayat");
+  const halamanPengaturan = document.getElementById("halamanPengaturan");
+  const halamanTentang = document.getElementById("halamanTentang");
+  const halamanDukungan = document.getElementById("halamanDukungan");
 
   const tombolTambah = document.getElementById("btnTambahAgenda");
   const tombolLihatSemua = document.getElementById("btnLihatSemua");
@@ -230,6 +236,13 @@ function inisialisasiNavigasi() {
       tombol.classList.add("aktif");
 
       const id = tombol.id;
+
+      // Sembunyikan halaman Pengaturan
+      halamanPengaturan.hidden = true;
+      // Sembunyikan halaman tentang aplikasi
+      halamanTentang.hidden = true;
+      // Sembuntikan halaman dukungan
+      halamanDukungan.hidden = true;
 
 
       // ===================================
@@ -316,14 +329,101 @@ function inisialisasiNavigasi() {
 function inisialisasiMenu() {
 
   const btnMenu = document.getElementById("btnMenu");
+  const dropdownMenu = document.getElementById("dropdownMenu");
+  const menuPengaturan = document.getElementById("menuPengaturan");
+  const halamanPengaturan = document.getElementById("halamanPengaturan");
+  const menuTentang = document.getElementById("menuTentang");
 
-  if (!btnMenu) return;
+  if (!btnMenu || !dropdownMenu) return;
 
   btnMenu.addEventListener("click", function() {
 
-    alertCustom("Buka menu")
-    
+    dropdownMenu.classList.toggle("aktif");
+
+    const terbuka = dropdownMenu.classList.contains("aktif");
+
+    btnMenu.setAttribute("aria-expanded", terbuka);
+
   });
+
+  // Tutup menu setelah salah satu pilihan ditekan
+  dropdownMenu.addEventListener("click", function(e) {
+
+    if (e.target.closest(".item-menu")) {
+      dropdownMenu.classList.remove("aktif");
+      btnMenu.setAttribute("aria-expanded", "false");
+    }
+
+  });
+  
+  // menu pengaturan
+  if (menuPengaturan) {
+  
+    menuPengaturan.addEventListener("click", function() {
+  
+      // Tutup dropdown
+      dropdownMenu.classList.remove("aktif");
+      btnMenu.setAttribute("aria-expanded", "false");
+  
+      // Lepaskan status aktif navigasi bawah
+      document.querySelectorAll(".nav-item").forEach(function(item) {
+        item.classList.remove("aktif");
+      });
+  
+      // Sembunyikan halaman lain
+      document.querySelector(".bagian-sapaan").hidden = true;
+      document.querySelector(".bagian-countdown").hidden = true;
+      document.querySelector(".bagian-agenda-beranda").hidden = true;
+  
+      document.getElementById("halamanAgenda").hidden = true;
+      document.getElementById("halamanRiwayat").hidden = true;
+  
+      // Tampilkan Pengaturan
+      document.getElementById("halamanPengaturan").hidden = false;
+  
+      // Sembunyikan tombol tambah agenda
+      document.getElementById("btnTambahAgenda").hidden = true;
+  
+      // Perbarui status notifikasi
+      renderPengaturan();
+  
+    });
+  
+  }
+  
+  // menu tentang aplikasi
+  if (menuTentang) {
+  
+    menuTentang.addEventListener("click", function() {
+      
+      renderTentang();
+  
+      dropdownMenu.classList.remove("aktif");
+      btnMenu.setAttribute("aria-expanded", "false");
+  
+      // Lepaskan navigasi aktif
+      document.querySelectorAll(".nav-item").forEach(function(item) {
+        item.classList.remove("aktif");
+      });
+  
+      // Sembunyikan halaman lain
+      document.querySelector(".bagian-sapaan").hidden = true;
+      document.querySelector(".bagian-countdown").hidden = true;
+      document.querySelector(".bagian-agenda-beranda").hidden = true;
+  
+      document.getElementById("halamanAgenda").hidden = true;
+      document.getElementById("halamanRiwayat").hidden = true;
+      document.getElementById("halamanPengaturan").hidden = true;
+  
+      // Tampilkan Tentang Aplikasi
+      document.getElementById("halamanTentang").hidden = false;
+  
+      // Sembunyikan tombol tambah agenda
+      document.getElementById("btnTambahAgenda").hidden = true;
+  
+    });
+  
+  }
 
 }
 
@@ -360,25 +460,6 @@ function inisialisasiTombolTambah() {
     
   });
   
-}
-
-
-// ===================================
-// SERVICE WORKER
-// ===================================
-
-function daftarkanServiceWorker() {
-
-  if (!("serviceWorker" in navigator)) return;
-
-  navigator.serviceWorker.register("./sw.js")
-    .then(function() {
-      console.log("Service Worker APP TEMPO aktif.");
-    })
-    .catch(function(error) {
-      console.error("Service Worker gagal:", error);
-    });
-
 }
 
 
@@ -571,7 +652,7 @@ function inisialisasiTombolAksiAgenda() {
         alertCustom({
           judul: "Berhasil",
           pesan: "Agenda berhasil dihapus",
-          tipe: "berhasil"
+          tipe: "sukses"
         });
 
       }
@@ -600,7 +681,7 @@ function inisialisasiTombolAksiAgenda() {
           alertCustom({
             judul: "Berhasil",
             pesan: "Agenda berhasil diselesaikan dan disimpan ke riwayat.",
-            tipe: "berhasil"
+            tipe: "sukses"
           });
 
         } catch (error) {
@@ -647,6 +728,8 @@ document.addEventListener("DOMContentLoaded", async function() {
     inisialisasiFormAgenda();
     inisialisasiTombolAksiAgenda();
     inisialisasiPemantauanAplikasi();
+    inisialisasiBagikan();
+    inisialisasiDukungan();
 
     // Muat agenda
     await muatAgenda();
@@ -660,9 +743,6 @@ document.addEventListener("DOMContentLoaded", async function() {
     setInterval(function() {
       periksaPergantianTanggal();
     }, 30000);
-
-    // Daftarkan Service Worker
-    daftarkanServiceWorker();
 
     console.log("APP TEMPO berhasil dijalankan.");
 
@@ -680,3 +760,201 @@ document.addEventListener("DOMContentLoaded", async function() {
   }
 
 });
+
+
+// ===================================
+// SERVICE WORKER APP TEMPO
+// ===================================
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", async () => {
+
+    try {
+
+      const registrasi = await navigator.serviceWorker.register("./sw.js");
+
+      console.log("Service Worker APP TEMPO berhasil didaftarkan!");
+
+      let modalPembaruanMuncul = false;
+      let sudahReload = false;
+
+      // ===================================
+      // MENGAMBIL VERSI SERVICE WORKER
+      // ===================================
+
+      function ambilVersi(sw) {
+
+        return new Promise(resolve => {
+
+          if (!sw) return resolve(null);
+
+          const kanal = new MessageChannel();
+
+          const batasWaktu = setTimeout(() => {
+            kanal.port1.close();
+            resolve(null);
+          }, 2000);
+
+          kanal.port1.onmessage = event => {
+
+            clearTimeout(batasWaktu);
+
+            resolve(event.data);
+
+            kanal.port1.close();
+
+          };
+
+          sw.postMessage("CEK_VERSI", [kanal.port2]);
+
+        });
+
+      }
+
+      // ===================================
+      // MENAWARKAN PEMBARUAN
+      // ===================================
+
+      async function tawarkanPembaruan(swBaru) {
+
+        if (modalPembaruanMuncul || !swBaru) return;
+
+        const versiBaru = await ambilVersi(swBaru);
+
+        if (!versiBaru) return;
+
+        const versiDitawarkan =
+          localStorage.getItem("tempoVersiDitawarkan");
+
+        const tanggalDitolak =
+          localStorage.getItem("tempoTanggalDitolak");
+
+        const hariIni = new Date().toLocaleDateString("en-CA");
+
+        // Versi berbeda berarti pembaruan baru
+        const pembaruanBaru = versiDitawarkan !== versiBaru;
+
+        // Jika versi sama dan sudah ditolak hari ini
+        // jangan tampilkan kembali
+        if (
+          !pembaruanBaru &&
+          tanggalDitolak === hariIni
+        ) {
+          return;
+        }
+
+        modalPembaruanMuncul = true;
+
+        localStorage.setItem("tempoVersiDitawarkan", versiBaru);
+
+        const konfirmasi = await alertCustom({
+
+          judul: "Pembaruan Tersedia",
+
+          pesan: `Versi terbaru APP TEMPO (${versiBaru.replace("tempo-v", "")}) sudah tersedia. Apakah Anda ingin memperbarui aplikasi sekarang?`,
+          
+          tipe: "konfirmasi",
+
+          jumlahTombol: 2,
+
+          tombolBatal: "Nanti Saja",
+
+          tombolLanjut: "Perbarui"
+
+        });
+
+        modalPembaruanMuncul = false;
+
+        if (konfirmasi) {
+
+          localStorage.removeItem("tempoTanggalDitolak");
+
+          swBaru.postMessage("AKTIFKAN_UPDATE");
+
+        } else {
+
+          localStorage.setItem("tempoTanggalDitolak", hariIni);
+
+        }
+
+      }
+
+      // ===================================
+      // PERIKSA PEMBARUAN YANG MENUNGGU
+      // ===================================
+
+      if (registrasi.waiting) {
+
+        await tawarkanPembaruan(registrasi.waiting);
+
+      }
+
+      // ===================================
+      // PANTAU SERVICE WORKER BARU
+      // ===================================
+
+      registrasi.addEventListener("updatefound", () => {
+
+        const swBaru = registrasi.installing;
+
+        if (!swBaru) return;
+
+        swBaru.addEventListener("statechange", () => {
+
+          console.log("Status Service Worker:", swBaru.state);
+
+          if (
+            swBaru.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+
+            tawarkanPembaruan(swBaru);
+
+          }
+
+        });
+
+      });
+
+      // ===================================
+      // PERIKSA PEMBARUAN DARI SERVER
+      // ===================================
+
+      try {
+
+        await registrasi.update();
+
+        console.log("Pemeriksaan pembaruan APP TEMPO selesai.");
+
+      } catch (error) {
+
+        console.warn("Pemeriksaan pembaruan tidak berhasil:", error);
+
+      }
+
+      // ===================================
+      // PANTAU AKTIVASI VERSI BARU
+      // ===================================
+
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+
+          if (sudahReload) return;
+
+          sudahReload = true;
+
+          window.location.reload();
+
+        }
+      );
+
+    } catch (error) {
+
+      console.error("Service Worker APP TEMPO gagal:", error);
+
+    }
+
+  });
+
+}
