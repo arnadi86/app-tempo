@@ -29,6 +29,8 @@ import { inisialisasiPilihanAgenda } from "./form-agenda.js";
 
 import { perbaruiTanggalPengulangan } from "./pengulangan.js";
 
+import { simpanStatusPengingat } from "./database-pengingat.js";
+
 import {
   periksaPengingat,
   kirimNotifikasi
@@ -752,6 +754,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     );
 
     // Simpan status notifikasi yang diketuk
+    /*
     const pengingatDiklik = parameterURL.get(
       "pengingatDiklik"
     );
@@ -763,6 +766,25 @@ document.addEventListener("DOMContentLoaded", async function() {
         "1"
       );
 
+    }
+    */
+    
+    const pengingatDiklik = parameterURL.get("pengingatDiklik");
+
+    if (pengingatDiklik) {
+      
+      await simpanStatusPengingat({
+        
+        kunci: pengingatDiklik,
+        
+        status: "diklik",
+        
+        diklik: true,
+        
+        tanggalKlik: new Date().toISOString()
+        
+      });
+      
     }
 
     // Buka halaman Agenda
@@ -1029,7 +1051,7 @@ if ("serviceWorker" in navigator) {
 // ===================================
 
 navigator.serviceWorker.addEventListener("message", event => {
-
+/*
   if (event.data?.aksi === "PENGINGAT_DIKLIK") {
 
     const kunci = event.data.kunciPengingat;
@@ -1039,6 +1061,37 @@ navigator.serviceWorker.addEventListener("message", event => {
     }
 
   }
+  */
+  
+  if (event.data?.aksi === "PENGINGAT_DIKLIK") {
+  
+    const kunci = event.data.kunciPengingat;
+  
+    if (kunci) {
+  
+      simpanStatusPengingat({
+  
+        kunci: kunci,
+  
+        status: "diklik",
+  
+        diklik: true,
+  
+        tanggalKlik: new Date().toISOString()
+  
+      }).catch(error => {
+  
+        console.error(
+          "Gagal menyimpan status klik pengingat:",
+          error
+        );
+  
+      });
+  
+    }
+  
+  }
+
 
   if (event.data?.aksi === "BUKA_HALAMAN_AGENDA") {
 
@@ -1089,15 +1142,6 @@ async function daftarkanPengingatBerkala() {
 
     // Periksa apakah jadwal sudah terdaftar
     const daftarTag = await registrasi.periodicSync.getTags();
-    
-    alertCustom({
-  judul: "Pemeriksaan Pengingat",
-  pesan: daftarTag.includes("tempo-pengingat") ?
-    "Pengingat berkala masih terdaftar." :
-    "Pengingat berkala belum terdaftar.",
-  tipe: "info",
-  tombolLanjut: "Tutup"
-});
 
     if (!daftarTag.includes("tempo-pengingat")) {
 
