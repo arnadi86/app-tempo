@@ -1124,7 +1124,7 @@ async function daftarkanPengingatBerkala() {
       alertCustom({
         judul: "Pengingat Berkala",
         pesan: "Pendaftaran Periodic Background Sync berhasil!",
-        tipe: "success",
+        tipe: "sukses",
         tombolLanjut: "Tutup"
       });
 
@@ -1132,7 +1132,7 @@ async function daftarkanPengingatBerkala() {
         "Pengingat berkala APP TEMPO berhasil didaftarkan."
       );
 
-    } else {
+    } else { alert()
 
       console.log(
         "Pengingat berkala APP TEMPO sudah terdaftar."
