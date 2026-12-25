@@ -21,8 +21,6 @@ import { renderTentang } from "./tentang.js";
 
 import { inisialisasiBagikan } from "./bagikan.js";
 
-import { periksaPengingat } from "./pengingat.js";
-
 import { inisialisasiDukungan } from "./dukungan.js";
 
 import { selesaikanAgenda } from "./selesaikan-agenda.js";
@@ -30,6 +28,11 @@ import { selesaikanAgenda } from "./selesaikan-agenda.js";
 import { inisialisasiPilihanAgenda } from "./form-agenda.js";
 
 import { perbaruiTanggalPengulangan } from "./pengulangan.js";
+
+import {
+  periksaPengingat,
+  kirimNotifikasi
+} from "./pengingat.js";
 
 import {
   ambilSemuaAgenda,
@@ -241,7 +244,7 @@ function inisialisasiNavigasi() {
       halamanPengaturan.hidden = true;
       // Sembunyikan halaman tentang aplikasi
       halamanTentang.hidden = true;
-      // Sembuntikan halaman dukungan
+      // Sembunyikan halaman dukungan
       halamanDukungan.hidden = true;
 
 
@@ -323,6 +326,21 @@ function inisialisasiNavigasi() {
 
 
 // ===================================
+// BUKA HALAMAN AGENDA
+// ===================================
+
+function bukaHalamanAgenda() {
+  
+  const tombolAgenda = document.getElementById("navAgenda");
+  
+  if (tombolAgenda) {
+    tombolAgenda.click();
+  }
+  
+}
+
+
+// ===================================
 // TOMBOL MENU
 // ===================================
 
@@ -360,31 +378,10 @@ function inisialisasiMenu() {
   if (menuPengaturan) {
   
     menuPengaturan.addEventListener("click", function() {
-  
-      // Tutup dropdown
-      dropdownMenu.classList.remove("aktif");
-      btnMenu.setAttribute("aria-expanded", "false");
-  
-      // Lepaskan status aktif navigasi bawah
-      document.querySelectorAll(".nav-item").forEach(function(item) {
-        item.classList.remove("aktif");
-      });
-  
-      // Sembunyikan halaman lain
-      document.querySelector(".bagian-sapaan").hidden = true;
-      document.querySelector(".bagian-countdown").hidden = true;
-      document.querySelector(".bagian-agenda-beranda").hidden = true;
-  
-      document.getElementById("halamanAgenda").hidden = true;
-      document.getElementById("halamanRiwayat").hidden = true;
-  
-      // Tampilkan Pengaturan
+      
+      sembunyikanSemuaHalaman();
+
       document.getElementById("halamanPengaturan").hidden = false;
-  
-      // Sembunyikan tombol tambah agenda
-      document.getElementById("btnTambahAgenda").hidden = true;
-  
-      // Perbarui status notifikasi
       renderPengaturan();
   
     });
@@ -393,37 +390,61 @@ function inisialisasiMenu() {
   
   // menu tentang aplikasi
   if (menuTentang) {
-  
+    
     menuTentang.addEventListener("click", function() {
-      
-      renderTentang();
   
       dropdownMenu.classList.remove("aktif");
       btnMenu.setAttribute("aria-expanded", "false");
-  
-      // Lepaskan navigasi aktif
-      document.querySelectorAll(".nav-item").forEach(function(item) {
-        item.classList.remove("aktif");
-      });
-  
-      // Sembunyikan halaman lain
-      document.querySelector(".bagian-sapaan").hidden = true;
-      document.querySelector(".bagian-countdown").hidden = true;
-      document.querySelector(".bagian-agenda-beranda").hidden = true;
-  
-      document.getElementById("halamanAgenda").hidden = true;
-      document.getElementById("halamanRiwayat").hidden = true;
-      document.getElementById("halamanPengaturan").hidden = true;
-  
-      // Tampilkan Tentang Aplikasi
+      
+      sembunyikanSemuaHalaman();
+      
       document.getElementById("halamanTentang").hidden = false;
-  
-      // Sembunyikan tombol tambah agenda
-      document.getElementById("btnTambahAgenda").hidden = true;
-  
+      
+      renderTentang();
+      
     });
   
   }
+
+}
+
+
+// ==================================
+// SEMBUNYIKAN SEMUA HALAMAN
+// ==================================
+export function sembunyikanSemuaHalaman() {
+
+  // Sembunyikan bagian Beranda
+  document.querySelectorAll(
+    ".bagian-sapaan, .bagian-countdown, .bagian-agenda-beranda"
+  ).forEach(function(elemen) {
+    elemen.hidden = true;
+  });
+
+  // Sembunyikan semua halaman lainnya
+  [
+    "halamanAgenda",
+    "halamanRiwayat",
+    "halamanPengaturan",
+    "halamanTentang",
+    "halamanDukungan"
+  ].forEach(function(id) {
+
+    const elemen = document.getElementById(id);
+
+    if (elemen) elemen.hidden = true;
+
+  });
+
+  // Lepaskan navigasi aktif
+  document.querySelectorAll(".nav-item").forEach(function(item) {
+    item.classList.remove("aktif");
+  });
+
+  // Sembunyikan tombol tambah agenda
+  const tombolTambah = document.getElementById("btnTambahAgenda");
+
+  if (tombolTambah) tombolTambah.hidden = true;
 
 }
 
@@ -730,6 +751,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     inisialisasiPemantauanAplikasi();
     inisialisasiBagikan();
     inisialisasiDukungan();
+    inisialisasiPengaturan();
 
     // Muat agenda
     await muatAgenda();
@@ -958,3 +980,18 @@ if ("serviceWorker" in navigator) {
   });
 
 }
+
+
+// ===================================
+// PESAN DARI SERVICE WORKER
+// ===================================
+
+navigator.serviceWorker.addEventListener("message", event => {
+  
+  if (event.data?.aksi === "BUKA_HALAMAN_AGENDA") {
+    
+    bukaHalamanAgenda();
+    
+  }
+  
+});

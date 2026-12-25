@@ -4,6 +4,8 @@
 // FILE: dukungan.js
 // ===================================
 
+import { sembunyikanSemuaHalaman } from './app.js';
+
 export function inisialisasiDukungan() {
 
   const menu = document.getElementById("menuDukungan");
@@ -14,43 +16,23 @@ export function inisialisasiDukungan() {
 
   // BUKA HALAMAN DUKUNGAN
   menu.addEventListener("click", function() {
-
+  
     const dropdown = document.getElementById("dropdownMenu");
-
+    
     if (dropdown) {
       dropdown.classList.remove("aktif");
     }
-
-    // Sembunyikan halaman lain
-    document.querySelectorAll(
-      ".bagian-sapaan, .bagian-countdown, .bagian-agenda-beranda"
-    ).forEach(function(elemen) {
-      elemen.hidden = true;
-    });
-
-    [
-      "halamanAgenda",
-      "halamanRiwayat",
-      "halamanPengaturan",
-      "halamanTentang",
-      "halamanDukungan"
-    ].forEach(function(id) {
-      const elemen = document.getElementById(id);
-      if (elemen) elemen.hidden = true;
-    });
-
-    // Nonaktifkan navigasi bawah
-    document.querySelectorAll(".nav-item").forEach(function(item) {
-      item.classList.remove("aktif");
-    });
-
-    // Sembunyikan tombol tambah agenda
-    const tombolTambah = document.getElementById("btnTambahAgenda");
-    if (tombolTambah) tombolTambah.hidden = true;
-
-    // Tampilkan halaman dukungan
+    
+    const btnMenu = document.getElementById("btnMenu");
+    
+    if (btnMenu) {
+      btnMenu.setAttribute("aria-expanded", "false");
+    }
+    
+    sembunyikanSemuaHalaman();
+    
     halaman.hidden = false;
-
+    
   });
 
   // TOMBOL MENUJU SAWERIA

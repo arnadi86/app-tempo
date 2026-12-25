@@ -63,7 +63,7 @@ export async function kirimNotifikasi(judul, pesan) {
   const opsi = {
     body: pesan,
     icon: "./icons/icon-192.png",
-    badge: "./icons/icon-192.png"
+    badge: "./icons/badge-96.png"
   };
 
   try {
@@ -144,7 +144,7 @@ export async function periksaPengingat(daftarAgenda) {
           : `${agenda.judul} akan tiba dalam ${hari} hari.`;
 
         const berhasil = await kirimNotifikasi(
-          "Pengingat APP TEMPO",
+          "APP TEMPO",
           pesan
         );
 
