@@ -3,18 +3,13 @@
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  
   <title>APP TEMPO</title>
-  
   <meta name="theme-color" content="#1688c9">
-  
   <meta name="description" content="APP TEMPO - Aplikasi hitung mundur dan pengelola agenda untuk membantu mengingat tanggal penting, kegiatan berulang, dan pengingat. Data disimpan secara lokal di perangkat.">
-  
   <!-- ICON -->
   <link rel="icon" type="image/png" sizes="48x48" href="./icons/icon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png">
   <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
-  
   <!-- OPEN GRAPH / SOSIAL MEDIA -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="APP TEMPO">
@@ -22,381 +17,529 @@
   <meta property="og:image" content="./og-tempo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  
   <!-- PWA -->
   <link rel="manifest" href="./manifest.json">
-  
   <!-- CSS -->
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./fonts/css/all.min.css">
   
  </head>
 <body>
- 
- <!-- HEADER -->
- <header class="header">
   
-  <div class="header-kiri">
-   <div class="logo">T</div>
+  <!-- HEADER -->
+  <header class="header">
+  
+    <div class="header-kiri">
+      <div class="logo">T</div>
+  
+      <div class="header-info">
+        <h1>APP TEMPO</h1>
+        <p>Setiap Waktu Punya Tujuan.</p>
+      </div>
+    </div>
+  
+    <button id="btnMenu" class="btn-menu"
+      aria-label="Menu"
+      aria-expanded="false">
+      <i class="fa-solid fa-ellipsis-vertical"></i>
+    </button>
+  
+    <!-- DROPDOWN MENU -->
+    <div id="dropdownMenu" class="dropdown-menu">
+  
+      <button class="item-menu" id="menuPengaturan">
+        <i class="fa-solid fa-gear"></i>
+        <span>Pengaturan</span>
+      </button>
+  
+      <button class="item-menu" id="menuTentang">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Tentang Aplikasi</span>
+      </button>
+  
+      <button class="item-menu" id="menuBagikan">
+        <i class="fa-solid fa-share-nodes"></i>
+        <span>Bagikan Aplikasi</span>
+      </button>
+  
+      <button class="item-menu" id="menuDukungan">
+        <i class="fa-solid fa-heart"></i>
+        <span>Dukungan Anda</span>
+      </button>
+  
+    </div>
+  
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="konten-utama">
    
-   <div class="header-info">
-    <h1>APP TEMPO</h1>
-    <p>Setiap Waktu Punya Tujuan.</p>
-   </div>
-  </div>
+    <!-- SAPAAN -->
+    <section class="bagian-sapaan">
+     <p id="tanggalHariIni">Memuat tanggal...</p>
+     <h2>Kelola waktumu.</h2>
+     <p>Jangan sampai momen penting terlewat.</p>
+    </section>
   
-  <button id="btnMenu" class="btn-menu" aria-label="Menu">
-   ⋮
-  </button>
-  
- </header>
- 
- 
- <!-- KONTEN UTAMA -->
- <main class="konten-utama">
-   
-  <!-- SAPAAN -->
-  <section class="bagian-sapaan">
-   <p id="tanggalHariIni">Memuat tanggal...</p>
-   <h2>Kelola waktumu.</h2>
-   <p>Jangan sampai momen penting terlewat.</p>
-  </section>
-  
-  
-  <!-- HITUNG MUNDUR -->
-  <section class="bagian-countdown">
-   
-   <div class="judul-bagian">
-    <h3>Hitung Mundur</h3>
-    <span>Agenda terdekat</span>
-   </div>
-   
-   <div id="countdownUtama" class="countdown-utama">
-    
-    <div class="countdown-kosong">
-     <div class="countdown-icon">
-      <i class="fa-solid fa-hourglass-end"></i>
+    <!-- HITUNG MUNDUR -->
+    <section class="bagian-countdown">
+     
+     <div class="judul-bagian">
+      <h3>Hitung Mundur</h3>
+      <span>Agenda terdekat</span>
      </div>
-     <h3>Belum ada hitung mundur</h3>
-     <p>Tambahkan agenda penting untuk mulai menghitung waktu.</p>
-    </div>
-    
-   </div>
-   
-  </section>
-  
-  
-  <!-- ===================================
-       DAFTAR AGENDA BERANDA
-  =================================== -->
-  
-  <section class="bagian-agenda-beranda">
-    
-    <div class="judul-bagian">
-      <h3>Agenda Terdekat</h3>
+     
+     <div id="countdownUtama" class="countdown-utama">
       
-      <button id="btnLihatSemua" class="btn-teks">
-        Lihat Semua
-      </button>
-    </div>
-    
-    <div id="daftarAgendaBeranda">
-      
-      <div class="agenda-kosong">
-        <div class="agenda-icon">
-          <i class="fa-regular fa-calendar"></i>
-        </div>
-        <h3>Belum ada agenda</h3>
-        <p>Agenda pentingmu akan ditampilkan di sini.</p>
+      <div class="countdown-kosong">
+       <div class="countdown-icon">
+        <i class="fa-solid fa-hourglass-end"></i>
+       </div>
+       <h3>Belum ada hitung mundur</h3>
+       <p>Tambahkan agenda penting untuk mulai menghitung waktu.</p>
       </div>
       
-    </div>
-    
-  </section>
+     </div>
+     
+    </section>
   
-  
-  <!-- ===================================
-       HALAMAN SEMUA AGENDA
-  =================================== -->
-  
-  <section id="halamanAgenda" class="bagian-agenda" hidden>
-    
-    <div class="judul-bagian">
-      <h3>Semua Agenda</h3>
-      <span>Daftar seluruh agenda aktif</span>
-    </div>
-    
-    <div id="daftarAgenda">
+    <!-- ===================================
+         DAFTAR AGENDA BERANDA
+    =================================== -->
+    <section class="bagian-agenda-beranda">
       
-      <div class="agenda-kosong">
-        <div class="agenda-icon">📅</div>
-        <h3>Belum ada agenda</h3>
-        <p>Agenda pentingmu akan ditampilkan di sini.</p>
+      <div class="judul-bagian">
+        <h3>Agenda Terdekat</h3>
+        
+        <button id="btnLihatSemua" class="btn-teks">
+          Lihat Semua
+        </button>
       </div>
       
-    </div>
-    
-  </section>
-  
-  
-  <!-- TOMBOL TAMBAH -->
-  <button id="btnTambahAgenda" class="btn-tambah">
-    <i class="fa-solid fa-plus"></i>
-    Tambah Agenda
-  </button>
-  
-  <!-- HALAMAN RIWAYAT -->
-  <section id="halamanRiwayat" hidden>
-    
-    <div class="judul-bagian">
-      <h3>Riwayat Agenda</h3>
-      <span>Agenda yang telah selesai</span>
-    </div>
-    
-    <div id="daftarRiwayat">
-      
-      <div class="agenda-kosong">
-        <div class="agenda-icon">🕒</div>
-        <h3>Belum ada riwayat</h3>
-        <p>Agenda yang diselesaikan akan muncul di sini.</p>
-      </div>
-      
-    </div>
-    
-  </section>
-  
- </main>
- 
- 
- <!-- NAVIGASI BAWAH -->
- <nav class="navigasi-bawah">
-  
-  <button class="nav-item aktif" id="navBeranda">
-   <span>
-     <i class="fa-regular fa-home"></i>
-   </span>
-   <small>Beranda</small>
-  </button>
-  
-  <button class="nav-item" id="navAgenda">
-   <span>
-     <i class="fa-regular fa-rectangle-list"></i>
-   </span>
-   <small>Agenda</small>
-  </button>
-  
-  <button class="nav-item" id="navRiwayat">
-   <span>
-     <i class="fa-regular fa-clock"></i>
-   </span>
-   <small>Riwayat</small>
-  </button>
-  
- </nav>
- 
- 
-<!-- ===================================
-     MODAL TAMBAH AGENDA
-=================================== -->
-
-<div id="modalAgenda" class="modal">
-
-  <div class="modal-konten">
-
-    <div class="modal-header">
-
-      <h2 id="judulModalAgenda">Tambah Agenda</h2>
-
-      <button
-        type="button"
-        class="modal-tutup"
-        data-tutup-modal
-        aria-label="Tutup"
-      >
-        &times;
-      </button>
-
-    </div>
-
-    <div class="modal-body">
-
-      <form id="formAgenda">
-
-        <div class="form-grup">
-
-          <label for="judulAgenda">Nama Agenda</label>
-
-          <input
-            type="text"
-            id="judulAgenda"
-            placeholder="Contoh: Ulang Tahun"
-            maxlength="100"
-            required
-          >
-
-        </div>
-
-        <div class="form-grup">
-
-          <label for="tanggalAgenda">Tanggal</label>
-
-          <input
-            type="date"
-            id="tanggalAgenda"
-            required
-          >
-
-        </div>
-
-        <div class="form-grup">
-
-          <label for="waktuAgenda">Waktu (Opsional)</label>
-
-          <input
-            type="time"
-            id="waktuAgenda"
-          >
-
-          <small>Kosongkan jika agenda tidak memiliki waktu khusus.</small>
-
-        </div>
-
-        <div class="form-grup">
-
-          <label>Jenis Agenda</label>
-
-          <div class="pilihan-jenis">
-
-            <label>
-              <input
-                type="radio"
-                name="jenisAgenda"
-                value="sekali"
-                checked
-              >
-              <span>Satu Kali</span>
-            </label>
-
-            <label>
-              <input
-                type="radio"
-                name="jenisAgenda"
-                value="berulang"
-              >
-              <span>Berulang</span>
-            </label>
-
+      <div id="daftarAgendaBeranda">
+        
+        <div class="agenda-kosong">
+          <div class="agenda-icon">
+            <i class="fa-regular fa-calendar"></i>
           </div>
-
+          <h3>Belum ada agenda</h3>
+          <p>Agenda pentingmu akan ditampilkan di sini.</p>
         </div>
+        
+      </div>
+      
+    </section>
+  
+    <!-- ===================================
+         HALAMAN SEMUA AGENDA
+    =================================== -->
+    <section id="halamanAgenda" class="bagian-agenda" hidden>
+      
+      <div class="judul-bagian">
+        <h3>Semua Agenda</h3>
+        <span>Daftar seluruh agenda aktif</span>
+      </div>
+      
+      <div id="daftarAgenda">
+        
+        <div class="agenda-kosong">
+          <div class="agenda-icon">📅</div>
+          <h3>Belum ada agenda</h3>
+          <p>Agenda pentingmu akan ditampilkan di sini.</p>
+        </div>
+        
+      </div>
+      
+    </section>
+  
+    <!-- TOMBOL TAMBAH -->
+    <button id="btnTambahAgenda" class="btn-tambah">
+      <i class="fa-solid fa-plus"></i>
+      Tambah Agenda
+    </button>
+    
+    <!-- HALAMAN RIWAYAT -->
+    <section id="halamanRiwayat" hidden>
+      
+      <div class="judul-bagian">
+        <h3>Riwayat Agenda</h3>
+        <span>Agenda yang telah selesai</span>
+      </div>
+      
+      <div id="daftarRiwayat">
+        
+        <div class="agenda-kosong">
+          <div class="agenda-icon">🕒</div>
+          <h3>Belum ada riwayat</h3>
+          <p>Agenda yang diselesaikan akan muncul di sini.</p>
+        </div>
+        
+      </div>
+      
+    </section>
+    
+    <!-- HALAMAN PENGATURAN -->
+    <section id="halamanPengaturan" hidden>
+    
+      <div class="judul-bagian">
+        <h3>Pengaturan</h3>
+        <span>Atur notifikasi APP TEMPO</span>
+      </div>
+    
+      <div class="kartu-pengaturan">
+    
+        <div class="pengaturan-info">
+          <div class="pengaturan-icon">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+    
+          <div>
+            <h4>Pengingat Agenda</h4>
+            <p id="statusPengingat">
+              Memeriksa izin notifikasi...
+            </p>
+          </div>
+        </div>
+    
+        <button
+          id="btnPengingat"
+          class="btn-pengingat"
+          type="button">
+          Aktifkan Notifikasi
+        </button>
+    
+      </div>
+    
+    </section>
 
-        <div id="pengaturanPengulangan" hidden>
-
+    <!-- HALAMAN TENTANG APLIKASI -->
+    <section id="halamanTentang" hidden>
+    
+      <div class="judul-bagian">
+        <h3>Tentang Aplikasi</h3>
+        <span>Mengenal APP TEMPO</span>
+      </div>
+    
+      <div class="kartu-tentang">
+    
+        <div class="tentang-logo">T</div>
+    
+        <h2>APP TEMPO</h2>
+    
+        <p class="tentang-tagline">
+          Setiap Waktu Punya Tujuan.
+        </p>
+    
+        <p class="tentang-deskripsi">
+          Aplikasi pengelola agenda dan hitung mundur
+          untuk membantu mengingat berbagai tanggal
+          penting, kegiatan, dan momen berharga.
+          Seluruh data dikelola dan disimpan secara
+          lokal di perangkat.
+        </p>
+    
+        <div class="tentang-informasi">
+    
+          <div class="tentang-baris">
+            <span>Nama Aplikasi</span>
+            <strong>APP TEMPO</strong>
+          </div>
+    
+          <div class="tentang-baris">
+            <span>Versi</span>
+            <strong id="versiAppTempo">1.0.0</strong>
+          </div>
+    
+          <div class="tentang-baris">
+            <span>Platform</span>
+            <strong>Progressive Web App</strong>
+          </div>
+    
+        </div>
+    
+        <p class="tentang-hakcipta">
+          © 2026 APP TEMPO. All rights reserved.
+        </p>
+    
+      </div>
+    
+    </section>
+    
+    <!-- HALAMAN DUKUNGAN -->
+    <section id="halamanDukungan" hidden>
+    
+      <div class="judul-bagian">
+        <h3>Dukungan Anda</h3>
+        <span>Terima kasih telah mendukung APP TEMPO</span>
+      </div>
+    
+      <div class="kartu-dukungan">
+    
+        <div class="dukungan-logo">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+    
+        <h2>Dukung APP TEMPO</h2>
+    
+        <p class="dukungan-sapaan">
+          Setiap dukungan Anda sangat berarti.
+        </p>
+    
+        <p class="dukungan-deskripsi">
+          APP TEMPO dikembangkan untuk membantu Anda
+          mengelola agenda, mengingat tanggal penting,
+          dan menghitung mundur berbagai momen berharga.
+    
+          <br><br>
+    
+          Jika aplikasi ini bermanfaat bagi Anda,
+          dukungan sukarela Anda akan membantu proses
+          pengembangan, pemeliharaan, dan penyempurnaan
+          APP TEMPO agar terus menjadi lebih baik.
+        </p>
+    
+        <button id="btnDukungSaweria" class="btn-dukung" type="button">
+          <i class="fa-solid fa-heart"></i>
+          Berikan Dukungan Anda
+        </button>
+    
+        <p class="dukungan-terima-kasih">
+          Terima kasih atas perhatian dan dukungan Anda.
+        </p>
+    
+      </div>
+    
+    </section>
+    
+  </main>
+ 
+  <!-- NAVIGASI BAWAH -->
+  <nav class="navigasi-bawah">
+    
+    <button class="nav-item aktif" id="navBeranda">
+      <span>
+        <i class="fa-regular fa-home"></i>
+      </span>
+      <small>Beranda</small>
+    </button>
+    
+    <button class="nav-item" id="navAgenda">
+      <span>
+        <i class="fa-regular fa-rectangle-list"></i>
+      </span>
+      <small>Agenda</small>
+    </button>
+    
+    <button class="nav-item" id="navRiwayat">
+      <span>
+        <i class="fa-regular fa-clock"></i>
+      </span>
+      <small>Riwayat</small>
+    </button>
+    
+  </nav>
+ 
+  <!-- ===================================
+       MODAL TAMBAH AGENDA
+  =================================== -->
+  <div id="modalAgenda" class="modal">
+  
+    <div class="modal-konten">
+  
+      <div class="modal-header">
+  
+        <h2 id="judulModalAgenda">Tambah Agenda</h2>
+  
+        <button
+          type="button"
+          class="modal-tutup"
+          data-tutup-modal
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+  
+      </div>
+  
+      <div class="modal-body">
+  
+        <form id="formAgenda">
+  
           <div class="form-grup">
-
-            <label for="jenisPengulangan">Pengulangan</label>
-
-            <select id="jenisPengulangan">
-
-              <option value="harian">Setiap Hari</option>
-              <option value="mingguan">Setiap Minggu</option>
-              <option value="bulanan">Setiap Bulan</option>
-              <option value="tahunan">Setiap Tahun</option>
-              <option value="interval">Interval Khusus</option>
-
-            </select>
-
-          </div>
-
-        <div id="pengaturanInterval" class="form-grup" hidden>
-        
-          <label>Ulangi Setiap</label>
-        
-          <div class="pilihan-interval">
-        
+  
+            <label for="judulAgenda">Nama Agenda</label>
+  
             <input
-              type="number"
-              id="intervalJumlah"
-              min="1"
-              max="3650"
-              value="10"
+              type="text"
+              id="judulAgenda"
+              placeholder="Contoh: Ulang Tahun"
+              maxlength="100"
+              required
             >
-        
-            <select id="intervalSatuan">
-        
-              <option value="hari">Hari</option>
-              <option value="minggu">Minggu</option>
-              <option value="bulan">Bulan</option>
-              <option value="tahun">Tahun</option>
-        
-            </select>
-        
+  
           </div>
-        
-        </div>
-
-        </div>
-
-        <div class="form-grup">
-
-          <label>Pengingat</label>
-
-          <div class="pilihan-pengingat">
-
-            <label>
-              <input type="checkbox" name="pengingatAgenda" value="0">
-              <span>Hari H</span>
-            </label>
-
-            <label>
-              <input type="checkbox" name="pengingatAgenda" value="1">
-              <span>1 hari sebelumnya</span>
-            </label>
-
-            <label>
-              <input type="checkbox" name="pengingatAgenda" value="3">
-              <span>3 hari sebelumnya</span>
-            </label>
-
-            <label>
-              <input type="checkbox" name="pengingatAgenda" value="7">
-              <span>7 hari sebelumnya</span>
-            </label>
-
+  
+          <div class="form-grup">
+  
+            <label for="tanggalAgenda">Tanggal</label>
+  
+            <input
+              type="date"
+              id="tanggalAgenda"
+              required
+            >
+  
           </div>
-
-        </div>
-
-        <div class="form-grup">
-
-          <label for="catatanAgenda">Catatan (Opsional)</label>
-
-          <textarea
-            id="catatanAgenda"
-            rows="3"
-            maxlength="1000"
-            placeholder="Tambahkan keterangan agenda..."
-          ></textarea>
-
-        </div>
-
-        <div class="box-btn-simpan-agenda">
-          <button type="submit" class="btn-simpan-agenda">
-            <i class="fa-solid fa-save"></i>
-            Simpan Agenda
-          </button>
-        </div>
-
-      </form>
-
+  
+          <div class="form-grup">
+  
+            <label for="waktuAgenda">Waktu (Opsional)</label>
+  
+            <input
+              type="time"
+              id="waktuAgenda"
+            >
+  
+            <small>Kosongkan jika agenda tidak memiliki waktu khusus.</small>
+  
+          </div>
+  
+          <div class="form-grup">
+  
+            <label>Jenis Agenda</label>
+  
+            <div class="pilihan-jenis">
+  
+              <label>
+                <input
+                  type="radio"
+                  name="jenisAgenda"
+                  value="sekali"
+                  checked
+                >
+                <span>Satu Kali</span>
+              </label>
+  
+              <label>
+                <input
+                  type="radio"
+                  name="jenisAgenda"
+                  value="berulang"
+                >
+                <span>Berulang</span>
+              </label>
+  
+            </div>
+  
+          </div>
+  
+          <div id="pengaturanPengulangan" hidden>
+  
+            <div class="form-grup">
+  
+              <label for="jenisPengulangan">Pengulangan</label>
+  
+              <select id="jenisPengulangan">
+  
+                <option value="harian">Setiap Hari</option>
+                <option value="mingguan">Setiap Minggu</option>
+                <option value="bulanan">Setiap Bulan</option>
+                <option value="tahunan">Setiap Tahun</option>
+                <option value="interval">Interval Khusus</option>
+  
+              </select>
+  
+            </div>
+  
+          <div id="pengaturanInterval" class="form-grup" hidden>
+          
+            <label>Ulangi Setiap</label>
+          
+            <div class="pilihan-interval">
+          
+              <input
+                type="number"
+                id="intervalJumlah"
+                min="1"
+                max="3650"
+                value="10"
+              >
+          
+              <select id="intervalSatuan">
+          
+                <option value="hari">Hari</option>
+                <option value="minggu">Minggu</option>
+                <option value="bulan">Bulan</option>
+                <option value="tahun">Tahun</option>
+          
+              </select>
+          
+            </div>
+          
+          </div>
+  
+          </div>
+  
+          <div class="form-grup">
+  
+            <label>Pengingat</label>
+  
+            <div class="pilihan-pengingat">
+  
+              <label>
+                <input type="checkbox" name="pengingatAgenda" value="0">
+                <span>Hari H</span>
+              </label>
+  
+              <label>
+                <input type="checkbox" name="pengingatAgenda" value="1">
+                <span>1 hari sebelumnya</span>
+              </label>
+  
+              <label>
+                <input type="checkbox" name="pengingatAgenda" value="3">
+                <span>3 hari sebelumnya</span>
+              </label>
+  
+              <label>
+                <input type="checkbox" name="pengingatAgenda" value="7">
+                <span>7 hari sebelumnya</span>
+              </label>
+  
+            </div>
+  
+          </div>
+  
+          <div class="form-grup">
+  
+            <label for="catatanAgenda">Catatan (Opsional)</label>
+  
+            <textarea
+              id="catatanAgenda"
+              rows="3"
+              maxlength="1000"
+              placeholder="Tambahkan keterangan agenda..."
+            ></textarea>
+  
+          </div>
+  
+          <div class="box-btn-simpan-agenda">
+            <button type="submit" class="btn-simpan-agenda">
+              <i class="fa-solid fa-save"></i>
+              Simpan Agenda
+            </button>
+          </div>
+  
+        </form>
+  
+      </div>
+  
     </div>
-
+  
   </div>
-
-</div>
  
- <!-- JAVASCRIPT -->
- <script type="module" src="./js/app.js"></script>
+  <!-- JAVASCRIPT -->
+  <script type="module" src="./js/app.js"></script>
  
 </body>
 

@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "tempo-v1.0.4";
+const CACHE_NAME = "tempo-v1.0.5";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
@@ -17,7 +16,10 @@ const FILES_TO_CACHE = [
   "./js/pengingat.js",
   "./js/render.js",
   "./js/modal.js",
-  "./js/backup.js",
+  "./js/pengaturan.js",
+  "./js/tentang.js",
+  "./js/bagikan.js",
+  "./js/dukungan.js",
   "./js/utility.js",
   "./js/form-agenda.js",
   "./js/simpan-agenda.js",
@@ -27,6 +29,7 @@ const FILES_TO_CACHE = [
   "./js/riwayat-agenda.js",
   "./js/selesaikan-agenda.js",
   "./js/render-riwayat.js",
+  "./js/alert-custom.js",
   
   // Ikon aplikasi
   "./icons/icon-48.png",
@@ -35,7 +38,14 @@ const FILES_TO_CACHE = [
   "./icons/icon-512.png",
   
   // Preview sosial media
-  "./og-tempo.png"
+  "./og-tempo.png",
+  
+  // font awesome
+  "./fonts/css/all.min.css",
+  "./fonts/webfonts/fa-brands-400.woff2",
+  "./fonts/webfonts/fa-regular-400.woff2",
+  "./fonts/webfonts/fa-solid-900.woff2",
+  "./fonts/webfonts/fa-v4compatibility.woff2"
 ];
 
 // ===================================
@@ -43,17 +53,12 @@ const FILES_TO_CACHE = [
 // ===================================
 
 self.addEventListener("install", event => {
-
   event.waitUntil(
     (async () => {
-
       const cache = await caches.open(CACHE_NAME);
-
       await cache.addAll(FILES_TO_CACHE);
-
     })()
   );
-
 });
 
 // ===================================

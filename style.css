@@ -81,13 +81,64 @@ body {
 
 .btn-menu {
   border: none;
-  background: transparent;
-  color: var(--warna-teks);
-  font-size: 27px;
+  background: rgba(22, 136, 201, 0.05);
+  border-radius: 10px;
+  color: var(--warna-sekunder);
+  font-size: 22px;
   width: 38px;
   height: 38px;
   cursor: pointer;
 }
+
+
+/* ===================================
+   DROPDOWN MENU
+=================================== */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 8px;
+  width: 210px;
+  padding: 7px;
+  background: var(--warna-kartu);
+  border: 1px solid var(--warna-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+
+  display: none;
+}
+
+.dropdown-menu.aktif {
+  display: block;
+}
+
+.item-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--warna-teks);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item-menu i {
+  width: 18px;
+  color: var(--warna-utama);
+  text-align: center;
+  font-size: 16px;
+}
+
+.item-menu:active {
+  background: var(--warna-latar);
+}
+ 
 
 
 /* ===================================
@@ -786,4 +837,278 @@ body {
   background: #1688c9;
   color: #ffffff;
   transform: scale(0.96);
+}
+
+
+/* ===================================
+   HALAMAN PENGATURAN
+=================================== */
+
+#halamanPengaturan {
+  padding-bottom: 25px;
+}
+
+.kartu-pengaturan {
+  background: var(--warna-kartu);
+  border: 1px solid var(--warna-border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 18px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.pengaturan-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pengaturan-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e3f2fd;
+  color: var(--warna-utama);
+  border-radius: 14px;
+  font-size: 21px;
+}
+
+.pengaturan-info h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  color: var(--warna-teks);
+}
+
+.pengaturan-info p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--warna-sekunder);
+  margin: 0;
+}
+
+.btn-pengingat {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--warna-utama);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-pengingat:active {
+  background: var(--warna-gelap);
+  transform: scale(0.99);
+}
+
+.btn-pengingat:disabled {
+  background: #dce3e8;
+  color: #8493a0;
+  cursor: not-allowed;
+}
+
+
+/* ===================================
+   HALAMAN TENTANG APLIKASI
+=================================== */
+
+#halamanTentang {
+  padding-bottom: 25px;
+}
+
+.kartu-tentang {
+  background: var(--warna-kartu);
+  border: 1px solid var(--warna-border);
+  border-radius: 18px;
+  padding: 25px 20px;
+  margin-top: 18px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.tentang-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--warna-utama);
+  color: white;
+  border-radius: 20px;
+  font-size: 42px;
+  font-weight: 500;
+}
+
+.kartu-tentang h2 {
+  margin: 0;
+  color: var(--warna-teks);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tentang-tagline {
+  margin: 7px 0 0;
+  color: var(--warna-sekunder);
+  font-size: 13px;
+}
+
+.tentang-garis {
+  height: 1px;
+  background: var(--warna-border);
+  margin: 22px 0;
+}
+
+.tentang-deskripsi {
+  color: var(--warna-teks);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.tentang-penutup {
+  color: var(--warna-utama);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0 0;
+}
+
+
+/* ===================================
+   INFORMASI TENTANG APLIKASI
+=================================== */
+
+.tentang-informasi {
+  margin-top: 24px;
+  padding: 12px 16px;
+  background: var(--warna-latar);
+  border: 1px solid var(--warna-border);
+  border-radius: 15px;
+  text-align: left;
+}
+
+.tentang-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--warna-border);
+  font-size: 13px;
+}
+
+.tentang-baris:last-child {
+  border-bottom: none;
+}
+
+.tentang-baris span {
+  color: var(--warna-sekunder);
+}
+
+.tentang-baris strong {
+  color: var(--warna-teks);
+  font-weight: 600;
+  text-align: right;
+}
+
+.tentang-hakcipta {
+  margin: 22px 0 0;
+  color: var(--warna-sekunder);
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* ===================================
+   HALAMAN DUKUNGAN
+=================================== */
+
+#halamanDukungan {
+  padding-bottom: 25px;
+  position: relative;
+}
+
+.kartu-dukungan {
+  background: var(--warna-kartu);
+  border: 1px solid var(--warna-border);
+  border-radius: 18px;
+  padding: 25px 20px;
+  margin-top: 18px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dukungan-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0f0;
+  color: #e74c5b;
+  border-radius: 22px;
+  font-size: 34px;
+}
+
+.kartu-dukungan h2 {
+  margin: 0;
+  color: var(--warna-teks);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.dukungan-sapaan {
+  margin: 8px 0 20px;
+  color: var(--warna-utama);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dukungan-deskripsi {
+  margin: 0;
+  color: var(--warna-teks);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.btn-dukung {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 25px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 13px;
+  background: var(--warna-utama);
+  border: 6px solid white;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: sticky;
+  bottom: 80px;
+}
+
+.btn-dukung:active {
+  background: var(--warna-gelap);
+  transform: scale(0.98);
+}
+
+.dukungan-terima-kasih {
+  margin: 20px 0 0;
+  color: var(--warna-sekunder);
+  font-size: 12px;
+  line-height: 1.6;
 }
