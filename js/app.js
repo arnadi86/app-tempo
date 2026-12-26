@@ -1142,6 +1142,13 @@ async function daftarkanPengingatBerkala() {
 
     // Periksa apakah jadwal sudah terdaftar
     const daftarTag = await registrasi.periodicSync.getTags();
+    
+    alertCustom({
+      judul: "periksa",
+  pesan: "Daftar Periodic Sync: " + 
+  daftarTag,
+  tipe: "info"
+});
 
     if (!daftarTag.includes("tempo-pengingat")) {
 
