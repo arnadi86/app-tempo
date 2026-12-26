@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-v1.0.27";
+const CACHE_NAME = "tempo-v1.0.29";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
