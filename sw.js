@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-v1.0.22";
+const CACHE_NAME = "tempo-v1.0.23";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
@@ -558,6 +558,35 @@ self.addEventListener("periodicsync", event => {
 });
 
 // ===================================
+// UJI BACKGROUND DARI APLIKASI
+// ===================================
+
+self.addEventListener("message", event => {
+  
+  if (event.data?.aksi === "UJI_BACKGROUND") {
+    
+    event.waitUntil((async () => {
+      
+      // Kirim notifikasi pengujian
+      await self.registration.showNotification(
+        "APP TEMPO - Uji Background",
+        {
+          body: "Service Worker berhasil menjalankan pengujian notifikasi.",
+          icon: "./icons/icon-192.png",
+          badge: "./icons/badge-96.png"
+        }
+      );
+      
+      // Jalankan pemeriksaan agenda sebenarnya
+      await periksaPengingatLatarBelakang();
+      
+    })());
+    
+  }
+  
+});
+
+// ===================================
 // FETCH
 // ===================================
 
@@ -644,62 +673,6 @@ self.addEventListener("message", event => {
   }
 
 });
-
-/*
-// ===================================
-// KLIK NOTIFIKASI
-// ===================================
-
-self.addEventListener("notificationclick", event => {
-
-  const data = event.notification.data || {};
-
-  event.notification.close();
-
-  event.waitUntil(
-    self.clients.matchAll({
-      type: "window",
-      includeUncontrolled: true
-    }).then(async clientList => {
-
-      for (const client of clientList) {
-
-        if ("focus" in client) {
-
-          await client.focus();
-
-          client.postMessage({
-            aksi: "PENGINGAT_DIKLIK",
-            kunciPengingat: data.kunciPengingat || null
-          });
-
-          client.postMessage({
-            aksi: "BUKA_HALAMAN_AGENDA"
-          });
-
-          return;
-        }
-
-      }
-
-      const url = new URL("./", self.registration.scope);
-
-      url.searchParams.set("buka", "agenda");
-
-      if (data.kunciPengingat) {
-        url.searchParams.set(
-          "pengingatDiklik",
-          data.kunciPengingat
-        );
-      }
-
-      return self.clients.openWindow(url.href);
-
-    })
-  );
-
-});
-*/
 
 
 // ===================================
@@ -788,3 +761,5 @@ self.addEventListener("notificationclick", event => {
   })());
 
 });
+
+
