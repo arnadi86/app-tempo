@@ -858,6 +858,18 @@ if ("serviceWorker" in navigator) {
     try {
 
       const registrasi = await navigator.serviceWorker.register("./sw.js");
+      
+      // ===================================
+      // DETEKSI APLIKASI DIBUKA DARI NOTIFIKASI PEMBARUAN
+      // ===================================
+      
+      const parameterURL = new URLSearchParams(
+        window.location.search
+      );
+      
+      const dariNotifikasiPembaruan = parameterURL.get("buka") === "pembaruan";
+      
+      // BATAS DETEKSI
 
       console.log("Service Worker APP TEMPO berhasil didaftarkan!");
 
@@ -1007,10 +1019,20 @@ if ("serviceWorker" in navigator) {
       // ===================================
 
       try {
+        
+        await registrasi.update();
 
+        console.log(
+          dariNotifikasiPembaruan ?
+          "Pemeriksaan pembaruan dari notifikasi selesai." :
+          "Pemeriksaan pembaruan APP TEMPO selesai."
+        );
+        
+        /*
         await registrasi.update();
 
         console.log("Pemeriksaan pembaruan APP TEMPO selesai.");
+        */
 
       } catch (error) {
 
@@ -1142,13 +1164,6 @@ async function daftarkanPengingatBerkala() {
 
     // Periksa apakah jadwal sudah terdaftar
     const daftarTag = await registrasi.periodicSync.getTags();
-    
-    alertCustom({
-      judul: "periksa",
-  pesan: "Daftar Periodic Sync: " + 
-  daftarTag,
-  tipe: "info"
-});
 
     if (!daftarTag.includes("tempo-pengingat")) {
 
@@ -1188,61 +1203,4 @@ window.addEventListener("load", function() {
 
   daftarkanPengingatBerkala();
 
-});
-
-
-
-// ===================================
-// PEMICU UJI BACKGROUND
-// ===================================
-
-async function ujiBackgroundTempo() {
-  
-  try {
-    
-    const registrasi = await navigator.serviceWorker.ready;
-    
-    if (!registrasi.active) {
-      
-      alertCustom({
-        judul: "Uji Background",
-        pesan: "Service Worker belum aktif.",
-        tipe: "info",
-        tombolLanjut: "Tutup"
-      });
-      
-      return;
-    }
-    
-    registrasi.active.postMessage({
-      aksi: "UJI_BACKGROUND"
-    });
-    
-    alertCustom({
-      judul: "Uji Background",
-      pesan: "Perintah pengujian berhasil dikirim ke Service Worker.",
-      tipe: "sukses",
-      tombolLanjut: "Tutup"
-    });
-    
-  } catch (error) {
-    
-    console.error("Uji Background gagal:", error);
-    
-  }
-  
-}
-
-// ===================================
-// EVENT TOMBOL UJI BACKGROUND
-// ===================================
-
-document.addEventListener("DOMContentLoaded", function() {
-  
-  const tombol = document.getElementById("btnUjiBackground");
-  
-  if (!tombol) return;
-  
-  tombol.addEventListener("click", ujiBackgroundTempo);
-  
 });
