@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-v1.0.25";
+const CACHE_NAME = "tempo-v1.0.26";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
@@ -278,6 +278,44 @@ async function sudahAdaStatusPengingat(kunci) {
 async function kirimNotifikasiLatarBelakang(
   judul,
   pesan,
+  kunciPengingat = null,
+  jenisNotifikasi = "pengingat"
+) {
+
+  try {
+
+    await self.registration.showNotification(
+      judul,
+      {
+        body: pesan,
+        icon: "./icons/icon-192.png",
+        badge: "./icons/badge-96.png",
+        data: {
+          kunciPengingat,
+          jenisNotifikasi
+        }
+      }
+    );
+
+    return true;
+
+  } catch (error) {
+
+    console.error(
+      "Gagal mengirim notifikasi latar belakang:",
+      error
+    );
+
+    return false;
+
+  }
+
+}
+
+/*
+async function kirimNotifikasiLatarBelakang(
+  judul,
+  pesan,
   kunciPengingat = null
 ) {
 
@@ -309,6 +347,7 @@ async function kirimNotifikasiLatarBelakang(
   }
 
 }
+*/
 
 
 // ===================================
@@ -362,6 +401,134 @@ function tanggalHariIni() {
   ).padStart(2, "0");
 
   return `${tahun}-${bulan}-${tanggal}`;
+
+}
+
+
+// ===================================
+// PERIKSA PEMBARUAN APP TEMPO
+// ===================================
+
+async function periksaPembaruanLatarBelakang() {
+
+  try {
+
+    // Ambil file Service Worker terbaru dari server
+    const url = new URL(
+      "./sw.js",
+      self.registration.scope
+    );
+
+    url.searchParams.set("cekVersi", Date.now());
+
+    const response = await fetch(url.href, {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Gagal mengambil sw.js terbaru.");
+    }
+
+    const isiFile = await response.text();
+
+    // Ambil CACHE_NAME dari file terbaru
+    const hasil = isiFile.match(
+      /const\s+CACHE_NAME\s*=\s*["']([^"']+)["']/
+    );
+
+    if (!hasil) {
+      throw new Error("CACHE_NAME tidak ditemukan.");
+    }
+
+    const versiOnline = hasil[1];
+
+    // ===================================
+    // BANDINGKAN NOMOR VERSI
+    // ===================================
+    
+    function pecahVersi(versi) {
+      
+      const hasil = versi.match(
+        /^tempo-v(\d+)\.(\d+)\.(\d+)$/
+      );
+      
+      if (!hasil) return null;
+      
+      return [
+        Number(hasil[1]),
+        Number(hasil[2]),
+        Number(hasil[3])
+      ];
+      
+    }
+    
+    const versiLama = pecahVersi(CACHE_NAME);
+    const versiBaru = pecahVersi(versiOnline);
+    
+    if (!versiLama || !versiBaru) return;
+    
+    const versiLebihBaru =
+      versiBaru[0] > versiLama[0] ||
+      (
+        versiBaru[0] === versiLama[0] &&
+        versiBaru[1] > versiLama[1]
+      ) ||
+      (
+        versiBaru[0] === versiLama[0] &&
+        versiBaru[1] === versiLama[1] &&
+        versiBaru[2] > versiLama[2]
+      );
+    
+    // Hanya lanjut jika versi online lebih tinggi
+    if (!versiLebihBaru) return;
+
+    /*
+    if (versiOnline === CACHE_NAME) return;
+    */
+
+    // Kunci khusus untuk setiap versi pembaruan
+    const kunci =
+      `tempo-notifikasi-pembaruan-${versiOnline}`;
+
+    // Cegah notifikasi versi yang sama berulang
+    if (await sudahAdaStatusPengingat(kunci)) return;
+
+    // Kirim notifikasi pembaruan
+    const berhasil = await kirimNotifikasiLatarBelakang(
+      "APP TEMPO - Pembaruan Tersedia",
+      `Versi terbaru ${versiOnline.replace("tempo-v", "")} tersedia. Ketuk untuk memperbarui aplikasi.`,
+      null,
+      "pembaruan"
+    );
+    /*
+    const berhasil = await kirimNotifikasiLatarBelakang(
+      "APP TEMPO - Pembaruan Tersedia",
+      `Versi terbaru ${versiOnline.replace("tempo-v", "")} tersedia. Ketuk untuk memperbarui aplikasi.`,
+      null
+    );
+    */
+
+    // Catat jika notifikasi berhasil dikirim
+    if (berhasil) {
+
+      await simpanStatusPengingat({
+        kunci: kunci,
+        versi: versiOnline,
+        status: "terkirim",
+        tanggalKirim: tanggalHariIni()
+      });
+
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Gagal memeriksa pembaruan APP TEMPO:",
+      error
+    );
+
+  }
 
 }
 
@@ -542,10 +709,75 @@ self.addEventListener("activate", event => {
 
 });
 
+
 // ===================================
 // PERIODIC BACKGROUND SYNC
 // ===================================
 
+self.addEventListener("periodicsync", event => {
+  
+  if (event.tag === "tempo-pengingat") {
+    
+    event.waitUntil(
+      (async function() {
+        
+        // Periksa pengingat agenda
+        try {
+          
+          await periksaPengingatLatarBelakang();
+          
+        } catch (error) {
+          
+          console.error(
+            "Gagal memeriksa pengingat agenda:",
+            error
+          );
+          
+        }
+        
+        // Periksa pembaruan aplikasi
+        try {
+          
+          await periksaPembaruanLatarBelakang();
+          
+        } catch (error) {
+          
+          console.error(
+            "Gagal memeriksa pembaruan aplikasi:",
+            error
+          );
+          
+        }
+        
+      })()
+    );
+    
+  }
+  
+});
+/*
+self.addEventListener("periodicsync", event => {
+
+  if (event.tag === "tempo-pengingat") {
+
+    event.waitUntil(
+      (async function() {
+
+        // Periksa pengingat agenda
+        await periksaPengingatLatarBelakang();
+
+        // Periksa pembaruan aplikasi
+        await periksaPembaruanLatarBelakang();
+
+      })()
+    );
+
+  }
+
+});
+*/
+
+/*
 self.addEventListener("periodicsync", event => {
 
   if (event.tag === "tempo-pengingat") {
@@ -557,71 +789,7 @@ self.addEventListener("periodicsync", event => {
   }
 
 });
-
-
-// ===================================
-// UJI BACKGROUND DARI APLIKASI
-// ===================================
-
-self.addEventListener("message", event => {
-
-  if (event.data?.aksi === "UJI_BACKGROUND") {
-
-    event.waitUntil((async () => {
-
-      try {
-
-        if (!("sync" in self.registration)) {
-          throw new Error("Background Sync tidak didukung.");
-        }
-
-        await self.registration.sync.register(
-          "tempo-uji-background"
-        );
-
-        console.log("Uji Background Sync berhasil didaftarkan.");
-
-      } catch (error) {
-
-        console.error(
-          "Gagal mendaftarkan Uji Background Sync:",
-          error
-        );
-
-      }
-
-    })());
-
-  }
-
-});
-
-// ===================================
-// JALANKAN UJI BACKGROUND SYNC
-// ===================================
-
-self.addEventListener("sync", event => {
-  
-  if (event.tag === "tempo-uji-background") {
-    
-    event.waitUntil((async () => {
-      
-      await self.registration.showNotification(
-        "APP TEMPO - Uji Background",
-        {
-          body: "Service Worker berhasil berjalan setelah aplikasi ditutup.",
-          icon: "./icons/icon-192.png",
-          badge: "./icons/badge-96.png"
-        }
-      );
-      
-      await periksaPengingatLatarBelakang();
-      
-    })());
-    
-  }
-  
-});
+*/
 
 
 // ===================================
@@ -718,6 +886,131 @@ self.addEventListener("message", event => {
 // ===================================
 
 self.addEventListener("notificationclick", event => {
+  
+  const data = event.notification.data || {};
+  
+  event.notification.close();
+  
+  event.waitUntil((async function() {
+    
+    // ===================================
+    // NOTIFIKASI PEMBARUAN APLIKASI
+    // ===================================
+    
+    if (data.jenisNotifikasi === "pembaruan") {
+      
+      const url = new URL(
+        "./",
+        self.registration.scope
+      );
+      
+      url.searchParams.set("buka", "pembaruan");
+      
+      const daftarClient = await self.clients.matchAll({
+        type: "window",
+        includeUncontrolled: true
+      });
+      
+      for (const client of daftarClient) {
+        
+        if ("focus" in client) {
+          
+          await client.navigate(url.href);
+          await client.focus();
+          
+          return;
+          
+        }
+        
+      }
+      
+      await self.clients.openWindow(url.href);
+      
+      return;
+      
+    }
+    
+    
+    // ===================================
+    // NOTIFIKASI PENGINGAT AGENDA
+    // ===================================
+    
+    // Catat pengingat yang diklik
+    if (data.kunciPengingat) {
+      
+      try {
+        
+        await simpanStatusPengingat({
+          
+          kunci: data.kunciPengingat,
+          
+          status: "diklik",
+          
+          diklik: true,
+          
+          tanggalKlik: new Date().toISOString()
+          
+        });
+        
+      } catch (error) {
+        
+        console.error(
+          "Gagal mencatat klik pengingat:",
+          error
+        );
+        
+      }
+      
+    }
+    
+    // Cari aplikasi yang sudah terbuka
+    const daftarClient = await self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    });
+    
+    for (const client of daftarClient) {
+      
+      if ("focus" in client) {
+        
+        await client.focus();
+        
+        client.postMessage({
+          aksi: "PENGINGAT_DIKLIK",
+          kunciPengingat: data.kunciPengingat || null
+        });
+        
+        client.postMessage({
+          aksi: "BUKA_HALAMAN_AGENDA"
+        });
+        
+        return;
+        
+      }
+      
+    }
+    
+    // Jika aplikasi belum terbuka
+    const url = new URL("./", self.registration.scope);
+    
+    url.searchParams.set("buka", "agenda");
+    
+    if (data.kunciPengingat) {
+      
+      url.searchParams.set(
+        "pengingatDiklik",
+        data.kunciPengingat
+      );
+      
+    }
+    
+    await self.clients.openWindow(url.href);
+    
+  })());
+  
+});
+/*
+self.addEventListener("notificationclick", event => {
 
   const data = event.notification.data || {};
 
@@ -799,5 +1092,5 @@ self.addEventListener("notificationclick", event => {
   })());
 
 });
-
+*/
 
