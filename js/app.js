@@ -1182,3 +1182,60 @@ window.addEventListener("load", function() {
   daftarkanPengingatBerkala();
 
 });
+
+
+
+// ===================================
+// PEMICU UJI BACKGROUND
+// ===================================
+
+async function ujiBackgroundTempo() {
+  
+  try {
+    
+    const registrasi = await navigator.serviceWorker.ready;
+    
+    if (!registrasi.active) {
+      
+      alertCustom({
+        judul: "Uji Background",
+        pesan: "Service Worker belum aktif.",
+        tipe: "info",
+        tombolLanjut: "Tutup"
+      });
+      
+      return;
+    }
+    
+    registrasi.active.postMessage({
+      aksi: "UJI_BACKGROUND"
+    });
+    
+    alertCustom({
+      judul: "Uji Background",
+      pesan: "Perintah pengujian berhasil dikirim ke Service Worker.",
+      tipe: "sukses",
+      tombolLanjut: "Tutup"
+    });
+    
+  } catch (error) {
+    
+    console.error("Uji Background gagal:", error);
+    
+  }
+  
+}
+
+// ===================================
+// EVENT TOMBOL UJI BACKGROUND
+// ===================================
+
+document.addEventListener("DOMContentLoaded", function() {
+  
+  const tombol = document.getElementById("btnUjiBackground");
+  
+  if (!tombol) return;
+  
+  tombol.addEventListener("click", ujiBackgroundTempo);
+  
+});
