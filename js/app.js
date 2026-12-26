@@ -754,21 +754,6 @@ document.addEventListener("DOMContentLoaded", async function() {
     );
 
     // Simpan status notifikasi yang diketuk
-    /*
-    const pengingatDiklik = parameterURL.get(
-      "pengingatDiklik"
-    );
-
-    if (pengingatDiklik) {
-
-      localStorage.setItem(
-        pengingatDiklik,
-        "1"
-      );
-
-    }
-    */
-    
     const pengingatDiklik = parameterURL.get("pengingatDiklik");
 
     if (pengingatDiklik) {
@@ -1028,12 +1013,6 @@ if ("serviceWorker" in navigator) {
           "Pemeriksaan pembaruan APP TEMPO selesai."
         );
         
-        /*
-        await registrasi.update();
-
-        console.log("Pemeriksaan pembaruan APP TEMPO selesai.");
-        */
-
       } catch (error) {
 
         console.warn("Pemeriksaan pembaruan tidak berhasil:", error);
@@ -1073,17 +1052,6 @@ if ("serviceWorker" in navigator) {
 // ===================================
 
 navigator.serviceWorker.addEventListener("message", event => {
-/*
-  if (event.data?.aksi === "PENGINGAT_DIKLIK") {
-
-    const kunci = event.data.kunciPengingat;
-
-    if (kunci) {
-      localStorage.setItem(kunci, "1");
-    }
-
-  }
-  */
   
   if (event.data?.aksi === "PENGINGAT_DIKLIK") {
   
