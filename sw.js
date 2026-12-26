@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-v1.0.23";
+const CACHE_NAME = "tempo-v1.0.24";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
@@ -365,6 +365,7 @@ function tanggalHariIni() {
 
 }
 
+
 // ===================================
 // PERIKSA PENGINGAT LATAR BELAKANG
 // ===================================
@@ -557,34 +558,44 @@ self.addEventListener("periodicsync", event => {
 
 });
 
+
 // ===================================
 // UJI BACKGROUND DARI APLIKASI
 // ===================================
 
 self.addEventListener("message", event => {
-  
+
   if (event.data?.aksi === "UJI_BACKGROUND") {
-    
+
     event.waitUntil((async () => {
-      
-      // Kirim notifikasi pengujian
-      await self.registration.showNotification(
-        "APP TEMPO - Uji Background",
-        {
-          body: "Service Worker berhasil menjalankan pengujian notifikasi.",
-          icon: "./icons/icon-192.png",
-          badge: "./icons/badge-96.png"
+
+      try {
+
+        if (!("sync" in self.registration)) {
+          throw new Error("Background Sync tidak didukung.");
         }
-      );
-      
-      // Jalankan pemeriksaan agenda sebenarnya
-      await periksaPengingatLatarBelakang();
-      
+
+        await self.registration.sync.register(
+          "tempo-uji-background"
+        );
+
+        console.log("Uji Background Sync berhasil didaftarkan.");
+
+      } catch (error) {
+
+        console.error(
+          "Gagal mendaftarkan Uji Background Sync:",
+          error
+        );
+
+      }
+
     })());
-    
+
   }
-  
+
 });
+
 
 // ===================================
 // FETCH
