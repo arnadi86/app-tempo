@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-v1.0.24";
+const CACHE_NAME = "tempo-v1.0.25";
 const CACHE_PREFIX = "tempo-";
 
 const FILES_TO_CACHE = [
@@ -594,6 +594,33 @@ self.addEventListener("message", event => {
 
   }
 
+});
+
+// ===================================
+// JALANKAN UJI BACKGROUND SYNC
+// ===================================
+
+self.addEventListener("sync", event => {
+  
+  if (event.tag === "tempo-uji-background") {
+    
+    event.waitUntil((async () => {
+      
+      await self.registration.showNotification(
+        "APP TEMPO - Uji Background",
+        {
+          body: "Service Worker berhasil berjalan setelah aplikasi ditutup.",
+          icon: "./icons/icon-192.png",
+          badge: "./icons/badge-96.png"
+        }
+      );
+      
+      await periksaPengingatLatarBelakang();
+      
+    })());
+    
+  }
+  
 });
 
 
